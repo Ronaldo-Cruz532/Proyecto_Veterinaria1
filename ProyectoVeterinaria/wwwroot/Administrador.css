@@ -1,0 +1,246 @@
+﻿/* =========================================================
+   DASHBOARD - CSS LIMPIO Y SEPARADO
+   Sin duplicados, sin estilos mezclados, sin espacios vacíos
+   ========================================================= */
+
+/* ------------------ VARIABLES ------------------ */
+:root {
+    --primary: #f79e1b; /* Naranja */
+    --accent: #0d6b83; /* Turquesa */
+    --dark: #1a1a1a;
+    --light: #ffffff;
+    --muted: #f4f4f4;
+    --radius: 14px;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* ------------------ RESET ------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;
+}
+
+/* ------------------ CONTENEDOR GENERAL ------------------ */
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    height: 100vh; /* GARANTIZA que no haya espacios en blanco */
+    background: var(--muted);
+}
+
+/* ------------------ SIDEBAR ------------------ */
+.sidebar {
+    width: 260px;
+    background: var(--light);
+    padding: 20px 15px;
+    border-right: 1px solid #e3e3e3;
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* SE AJUSTA COMPLETO */
+    overflow-y: auto;
+    position: relative;
+}
+
+.sidebar-logo {
+    text-align: center;
+    padding: 20px 0 30px;
+}
+
+    .sidebar-logo h2 {
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-item {
+    text-decoration: none;
+    padding: 12px 18px;
+    border-radius: var(--radius);
+    color: var(--dark);
+    font-weight: 500;
+    transition: 0.25s ease;
+}
+
+    .sidebar-item:hover {
+        background: rgba(13, 107, 131, 0.1);
+    }
+
+    .sidebar-item.active {
+        background: var(--accent);
+        color: white !important;
+    }
+
+    .sidebar-item.logout {
+        margin-top: auto; /* SIEMPRE BAJO TODO */
+        color: #c03636 !important;
+    }
+
+/* ------------------ CONTENIDO PRINCIPAL ------------------ */
+.main-content {
+    flex: 1;
+    padding: 35px;
+    overflow-y: auto;
+    height: 100vh; /* OCUPA TODO */
+}
+
+/* ------------------ HEADER ------------------ */
+.main-header h1 {
+    font-size: 32px;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.main-header p {
+    color: #555;
+    margin-top: 6px;
+}
+
+/* ------------------ TARJETAS ------------------ */
+.cards-grid {
+    margin-top: 30px;
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.card {
+    background: var(--light);
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+    }
+
+    .card h3 {
+        font-size: 17px;
+        color: var(--accent);
+    }
+
+.card-number {
+    margin-top: 10px;
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* ------------------ SECCIÓN DE TABLA ------------------ */
+.content-section {
+    margin-top: 50px;
+}
+
+    .content-section h2 {
+        font-size: 24px;
+        margin-bottom: 20px;
+        color: var(--accent);
+    }
+
+/* ------------------ TABLA ------------------ */
+.table {
+    width: 100%;
+    background: var(--light);
+    border-collapse: collapse;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+    .table thead {
+        background: var(--accent);
+        color: white;
+    }
+
+    .table th {
+        text-align: left;
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .table td {
+        padding: 14px;
+        border-bottom: 1px solid #e6e6e6;
+        font-size: 15px;
+    }
+
+    .table tr:hover td {
+        background: rgba(13, 107, 131, 0.05);
+    }
+
+/* ------------------ ESTADOS ------------------ */
+.status {
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .status.success {
+        background: #d2f6d0;
+        color: #0a7c24;
+    }
+
+    .status.pending {
+        background: #ffefb3;
+        color: #8a6d00;
+    }
+
+    .status.cancelled {
+        background: #ffd0d0;
+        color: #9b1c1c;
+    }
+
+/* ------------------ RESPONSIVE ------------------ */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: fixed;
+        width: 200px;
+        left: -200px;
+        transition: .3s ease;
+        z-index: 1000;
+    }
+
+        .sidebar.open {
+            left: 0;
+        }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+}
+
+ 

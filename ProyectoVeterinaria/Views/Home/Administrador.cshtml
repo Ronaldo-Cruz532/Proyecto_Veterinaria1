@@ -1,0 +1,253 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard Administrador</title>
+
+    <!-- ÚNICO archivo de estilos -->
+    <link rel="stylesheet" href="~/Administrador.css" />
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- =============== SIDEBAR =============== -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>VetCare Admin</h2>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/Admin/Dashboard" class="sidebar-item active">🏠 Inicio</a>
+                <a href="/Admin/Citas" class="sidebar-item">📅 Citas</a>
+                <a href="/Admin/Pacientes" class="sidebar-item">🐾 Pacientes</a>
+                <a href="/Admin/Doctores" class="sidebar-item">👨‍⚕️ Doctores</a>
+                <a href="/Admin/Usuarios" class="sidebar-item">👥 Usuarios</a>
+                <a href="/Account/Logout" class="sidebar-item logout">🚪 Cerrar sesión</a>
+            </nav>
+        </aside>
+
+        <!-- =============== CONTENIDO PRINCIPAL =============== -->
+        <main class="main-content">
+
+            <!-- Encabezado -->
+            <header class="main-header">
+                <h1>Panel de Administración</h1>
+                <p>Bienvenido, Administrador</p>
+            </header>
+
+            <!-- Tarjetas resumen -->
+            <section class="cards-grid">
+
+                <article class="card">
+                    <h3>Total de Citas</h3>
+                    <p class="card-number">28</p>
+                </article>
+
+                <article class="card">
+                    <h3>Pacientes Registrados</h3>
+                    <p class="card-number">156</p>
+                </article>
+
+                <article class="card">
+                    <h3>Doctores Activos</h3>
+                    <p class="card-number">8</p>
+                </article>
+
+                <article class="card">
+                    <h3>Usuarios</h3>
+                    <p class="card-number">12</p>
+                </article>
+
+            </section>
+
+            <!-- Tabla de citas recientes -->
+            <section class="content-section">
+
+                <h2>Citas Recientes</h2>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Dueño</th>
+                            <th>Fecha</th>
+                            <th>Doctor</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Firulais</td>
+                            <td>Ana López</td>
+                            <td>28/11/2025</td>
+                            <td>Dr. Ramírez</td>
+                            <td><span class="status success">Completada</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Michi</td>
+                            <td>Carlos Díaz</td>
+                            <td>29/11/2025</td>
+                            <td>Dr. Herrera</td>
+                            <td><span class="status pending">Pendiente</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Rocky</td>
+                            <td>Lucía Torres</td>
+                            <td>30/11/2025</td>
+                            <td>Dra. Gómez</td>
+                            <td><span class="status cancelled">Cancelada</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- ======================= MODALES ========================= -->
+    <!-- ========================================================= -->
+    <!-- MODAL: CREAR CITA -->
+    <div id="modalCrearCita" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="cerrarModal('modalCrearCita')">&times;</span>
+            <h2>Nueva Cita</h2>
+
+            <form id="formCrearCita">
+                <label>Paciente</label>
+                <input type="text" required>
+
+                <label>Dueño</label>
+                <input type="text" required>
+
+                <label>Fecha</label>
+                <input type="date" required>
+
+                <label>Doctor</label>
+                <select required>
+                    <option value="">Seleccione</option>
+                    <option>Dr. Ramírez</option>
+                    <option>Dra. Gómez</option>
+                    <option>Dr. Herrera</option>
+                </select>
+
+                <label>Motivo</label>
+                <textarea></textarea>
+
+                <button type="submit" class="btn-primary">Guardar Cita</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- MODAL: EDITAR CITA -->
+    <div id="modalEditarCita" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="cerrarModal('modalEditarCita')">&times;</span>
+            <h2>Editar Cita</h2>
+
+            <form id="formEditarCita">
+                <label>Paciente</label>
+                <input type="text" id="editPaciente">
+
+                <label>Dueño</label>
+                <input type="text" id="editDueno">
+
+                <label>Fecha</label>
+                <input type="date" id="editFecha">
+
+                <label>Doctor</label>
+                <select id="editDoctor">
+                    <option>Dr. Ramírez</option>
+                    <option>Dra. Gómez</option>
+                    <option>Dr. Herrera</option>
+                </select>
+
+                <label>Estado</label>
+                <select id="editEstado">
+                    <option>Pendiente</option>
+                    <option>Completada</option>
+                    <option>Cancelada</option>
+                </select>
+
+                <button type="submit" class="btn-primary">Actualizar</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- MODAL: ELIMINAR CITA -->
+    <div id="modalEliminarCita" class="modal">
+        <div class="modal-content modal-small">
+            <h3>¿Eliminar esta cita?</h3>
+            <p>Esta acción no se puede deshacer.</p>
+
+            <div class="modal-actions">
+                <button class="btn-danger">Eliminar</button>
+                <button class="btn-secondary" onclick="cerrarModal('modalEliminarCita')">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- MODAL: GESTIONAR USUARIO -->
+    <div id="modalUsuario" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="cerrarModal('modalUsuario')">&times;</span>
+            <h2 id="tituloUsuarioModal">Nuevo Usuario</h2>
+
+            <form id="formUsuario">
+                <label>Nombre de usuario</label>
+                <input type="text" id="usuarioNombre" required>
+
+                <label>Correo</label>
+                <input type="email" id="usuarioCorreo" required>
+
+                <label>Rol</label>
+                <select id="usuarioRol">
+                    <option>Administrador</option>
+                    <option>Doctor</option>
+                    <option>Recepción</option>
+                </select>
+
+                <label>Contraseña</label>
+                <input type="password" id="usuarioPassword">
+
+                <button class="btn-primary">Guardar Usuario</button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ========================================================= -->
+    <!-- ======================= SCRIPTS ========================= -->
+    <!-- ========================================================= -->
+
+    <script>
+        function abrirModal(id) {
+            document.getElementById(id).style.display = "flex";
+        }
+
+        function cerrarModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        // Cerrar cuando se da clic fuera del modal
+        window.onclick = function (e) {
+            document.querySelectorAll('.modal').forEach(m => {
+                if (e.target === m) m.style.display = "none";
+            });
+        };
+    </script>
+
+</body>
+</html>

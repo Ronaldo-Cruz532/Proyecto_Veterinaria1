@@ -1,0 +1,116 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard Veterinario</title>
+
+    <!-- MISMO CSS general -->
+    <link rel="stylesheet" href="~/Administrador.css" />
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- =============== SIDEBAR =============== -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>VetCare Doctor</h2>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/Veterinario/Inicio" class="sidebar-item active">🏠 Inicio</a>
+                <a href="/Veterinario/MisCitas" class="sidebar-item">📅 Mis Citas</a>
+                <a href="/Veterinario/MisPacientes" class="sidebar-item">🐾 Mis Pacientes</a>
+                <a href="/Veterinario/Historial" class="sidebar-item">📘 Historial Clínico</a>
+                <a href="/Account/Logout" class="sidebar-item logout">🚪 Cerrar sesión</a>
+            </nav>
+        </aside>
+
+        <!-- =============== CONTENIDO PRINCIPAL =============== -->
+        <main class="main-content">
+
+            <!-- Encabezado -->
+            <header class="main-header">
+                <h1>Panel del Veterinario</h1>
+                <p>Bienvenido, Doctor</p>
+            </header>
+
+            <!-- Tarjetas resumen -->
+            <section class="cards-grid">
+
+                <article class="card">
+                    <h3>Citas del Día</h3>
+                    <p class="card-number">7</p>
+                </article>
+
+                <article class="card">
+                    <h3>Pacientes Atendidos</h3>
+                    <p class="card-number">4</p>
+                </article>
+
+                <article class="card">
+                    <h3>Casos en Seguimiento</h3>
+                    <p class="card-number">3</p>
+                </article>
+
+                <article class="card">
+                    <h3>Urgencias</h3>
+                    <p class="card-number">1</p>
+                </article>
+
+            </section>
+
+            <!-- Tabla de citas del día -->
+            <section class="content-section">
+
+                <h2>Mis Citas del Día</h2>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Dueño</th>
+                            <th>Hora</th>
+                            <th>Motivo</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Firulais</td>
+                            <td>Ana López</td>
+                            <td>9:00 AM</td>
+                            <td>Vacunación</td>
+                            <td><span class="status pending">Pendiente</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Michi</td>
+                            <td>Carlos Díaz</td>
+                            <td>10:30 AM</td>
+                            <td>Consulta general</td>
+                            <td><span class="status success">Completada</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Rocky</td>
+                            <td>Lucía Torres</td>
+                            <td>12:00 PM</td>
+                            <td>Control postoperatorio</td>
+                            <td><span class="status pending">Pendiente</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
+

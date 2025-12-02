@@ -1,0 +1,116 @@
+﻿<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dashboard Recepcionista</title>
+
+    <!-- Archivo de estilos (el mismo que admin, o uno separado si deseas) -->
+    <link rel="stylesheet" href="~/Administrador.css" />
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- =============== SIDEBAR =============== -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <h2>VetCare Recepción</h2>
+            </div>
+
+            <nav class="sidebar-menu">
+                <a href="/Recepcion/Dashboard" class="sidebar-item active">🏠 Inicio</a>
+                <a href="/Recepcion/Citas" class="sidebar-item">📅 Citas</a>
+                <a href="/Recepcion/Pacientes" class="sidebar-item">🐾 Pacientes</a>
+                <a href="/Recepcion/Clientes" class="sidebar-item">👥 Dueños</a>
+                <a href="/Account/Logout" class="sidebar-item logout">🚪 Cerrar sesión</a>
+            </nav>
+        </aside>
+
+        <!-- =============== CONTENIDO PRINCIPAL =============== -->
+        <main class="main-content">
+
+            <!-- Encabezado -->
+            <header class="main-header">
+                <h1>Panel del Recepcionista</h1>
+                <p>Bienvenido, Recepcionista</p>
+            </header>
+
+            <!-- Tarjetas resumen -->
+            <section class="cards-grid">
+
+                <article class="card">
+                    <h3>Citas del Día</h3>
+                    <p class="card-number">12</p>
+                </article>
+
+                <article class="card">
+                    <h3>Pacientes Registrados</h3>
+                    <p class="card-number">156</p>
+                </article>
+
+                <article class="card">
+                    <h3>Clientes</h3>
+                    <p class="card-number">89</p>
+                </article>
+
+                <article class="card">
+                    <h3>Citas Pendientes</h3>
+                    <p class="card-number">5</p>
+                </article>
+
+            </section>
+
+            <!-- Tabla de próximas citas -->
+            <section class="content-section">
+
+                <h2>Próximas Citas</h2>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Paciente</th>
+                            <th>Dueño</th>
+                            <th>Fecha</th>
+                            <th>Doctor</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Firulais</td>
+                            <td>Ana López</td>
+                            <td>28/11/2025 - 10:30 AM</td>
+                            <td>Dr. Ramírez</td>
+                            <td><span class="status pending">Pendiente</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Copito</td>
+                            <td>Luis Ortega</td>
+                            <td>28/11/2025 - 11:00 AM</td>
+                            <td>Dra. Gómez</td>
+                            <td><span class="status pending">Pendiente</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>Michi</td>
+                            <td>Lucía Torres</td>
+                            <td>28/11/2025 - 12:15 PM</td>
+                            <td>Dr. Herrera</td>
+                            <td><span class="status pending">Pendiente</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
+

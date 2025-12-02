@@ -1,0 +1,72 @@
+﻿@{
+    ViewData["Title"] = "Iniciar Sesión";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>VetCare - Login</title>
+
+    <link rel="stylesheet" href="~/css/Administrador.css" />
+</head>
+
+<body>
+
+    <div class="login-vet">
+
+        <!-- ====== HERO SUPERIOR ====== -->
+        <div class="login-hero">
+            <div class="overlay"></div>
+
+            <div class="hero-content">
+                <h1 class="title">VetCare</h1>
+                <p class="subtitle">Cuidamos lo que más quieres</p>
+            </div>
+        </div>
+
+        <!-- ====== TARJETA DE LOGIN ====== -->
+        <div class="login-container">
+            <div class="login-card">
+
+                <h2>Iniciar Sesión</h2>
+                <p class="text">Accede al panel correspondiente a tu rol.</p>
+
+                <form method="post" action="/Account/Login">
+
+                    <div class="form-group">
+                        <label>Correo electrónico</label>
+                        <input type="email" name="email" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" name="pass" required />
+                    </div>
+
+                    <button class="btn-login" type="submit">
+                        Entrar
+                    </button>
+
+                </form>
+
+                @* Errores *@
+                @if (!ViewData.ModelState.IsValid)
+                {
+                    <p style="color:#d33; margin-top:10px; font-weight:bold;">
+                        Usuario o contraseña incorrectos
+                    </p>
+                }
+
+            </div>
+
+            <!-- Huellas decorativas -->
+            <img class="paw-decor paw1" src="https://i.imgur.com/8dT8XHJ.png" />
+            <img class="paw-decor paw2" src="https://i.imgur.com/8dT8XHJ.png" />
+
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <link rel="stylesheet" href="~/Style.css" />
+</head>
+<body>
+    <!-- LOGIN (visible when admin exists but not signed in) -->
+    <section id="loginSection" class="active login-vet">
+
+        <!-- HERO SUPERIOR -->
+        <div class="login-hero">
+            <div class="overlay"></div>
+            <div class="hero-content">
+                <h1 class="title">Welcome Back!</h1>
+                <!--<p class="subtitle">Caring for Pets is our Passion</p>-->
+            </div>
+        </div>
+
+        <!-- CONTENEDOR LOGIN -->
+        <div class="login-container">
+            <div class="paw-decor paw1"></div>
+            <div class="paw-decor paw2"></div>
+
+            <div class="login-card">
+                <h2>Iniciar Sesión</h2>
+                <!--<p class="text">Accede a tu cuenta para continuar</p>-->
+
+                <form id="loginForm" style="text-align:left;">
+                    <div class="form-group">
+                        <label>Correo</label>
+                        <input type="email" id="loginEmail" class="input" placeholder="admin@clinic.com" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="loginPass" class="input" placeholder="" required />
+                    </div>
+
+                    <button type="submit" class="btn-login">Entrar</button>
+                </form>
+            </div>
+        </div>
+
+    </section>
+</body>
+</html>

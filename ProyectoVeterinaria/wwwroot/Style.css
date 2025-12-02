@@ -1,0 +1,870 @@
+﻿/* ---------- Paleta y bases (mismos colores) ---------- */
+:root {
+    --primary: #f79e1b;
+    --accent: #0d6b83;
+    --muted: #f6f6f6;
+    --card-bg: #ffffff;
+    --shadow: 0 6px 18px rgba(13,107,131,0.12);
+    --radius: 14px;
+    --glass: rgba(255,255,255,0.95);
+    --success: #16a34a;
+    --danger: #dc2626;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: linear-gradient(180deg,#fff 0%, #f8fbfd 100%);
+    color: #0f172a;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+img {
+    max-width: 100%;
+    display: block
+}
+
+/* ---------- HIDEABLE ROOT BLOCKS ---------- */
+.topbar, nav, .hero, .main-wrap {
+    transition: opacity .18s ease, transform .18s ease;
+}
+
+/* ---------- TOPBAR ---------- */
+.topbar {
+    background: var(--accent);
+    color: white;
+    padding: 8px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+}
+
+    .topbar .right {
+        display: flex;
+        gap: 12px;
+        align-items: center
+    }
+
+    .topbar a {
+        color: white;
+        text-decoration: none;
+        font-weight: 600
+    }
+
+/* ---------- NAV (hidden initially, layout will change) ---------- */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 18px;
+    gap: 12px;
+    background: white;
+    box-shadow: 0 6px 30px rgba(16,24,40,0.04);
+}
+
+.brand {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    background: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* ---------- HERO (kept for style, hidden on first view) ---------- */
+.hero {
+    background: linear-gradient(90deg, rgba(247,158,27,0.95) 0%, rgba(255,206,89,0.95) 60%);
+    padding: 36px 24px;
+    color: white;
+    border-bottom-left-radius: 40px;
+    border-bottom-right-radius: 40px;
+    box-shadow: 0 8px 40px rgba(15,23,42,0.06);
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: space-between;
+    display: none;
+    visibility: hidden;
+}
+
+    .hero .left {
+        max-width: 640px
+    }
+
+    .hero h1 {
+        font-family: "Pacifico", "Segoe UI", Arial;
+        font-size: 44px;
+        margin: 6px 0
+    }
+
+    .hero p.lead {
+        opacity: 0.95;
+        max-width: 520px;
+        margin: 12px 0 18px 0;
+        font-weight: 600
+    }
+
+    .hero .book {
+        display: inline-block;
+        padding: 12px 18px;
+        background: var(--accent);
+        color: white;
+        border-radius: 30px;
+        font-weight: 700;
+        text-decoration: none
+    }
+
+/* ---------- APP LAYOUT: NEW DISTRIBUTION (SIDEBAR + CONTENT) ---------- */
+.main-wrap {
+    display: flex;
+    gap: 18px;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 16px;
+    width: 100%
+}
+
+.sidebar {
+    width: 240px;
+    background: var(--card-bg);
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: stretch;
+    height: calc(100vh - 220px);
+    position: sticky;
+    top: 20px;
+}
+
+    .sidebar .menu-item {
+        padding: 10px 12px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--accent);
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+        .sidebar .menu-item.active {
+            background: linear-gradient(90deg, rgba(13,107,131,0.08), rgba(247,158,27,0.03));
+        }
+
+.content {
+    flex: 1;
+    min-height: 400px;
+}
+
+/* ---------- CARDS / PET GRID / TABLE ---------- */
+.card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    margin-bottom: 18px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px
+}
+
+.petgrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+    margin-top: 12px
+}
+
+.pet {
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg,#ffffff,#fcfcfd);
+    transition: transform .18s
+}
+
+    .pet:hover {
+        transform: translateY(-6px)
+    }
+
+    .pet .img {
+        height: 140px;
+        background: #f3f6f7;
+        display: flex;
+        align-items: center;
+        justify-content: center
+    }
+
+    .pet .body {
+        padding: 12px
+    }
+
+        .pet .body h4 {
+            margin: 0 0 6px 0
+        }
+
+        .pet .body p {
+            margin: 0;
+            color: #475569
+        }
+
+table {
+    width: 100%;
+    border-collapse: collapse
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #f1f5f9;
+    text-align: left
+}
+
+th {
+    color: #0f172a;
+    font-weight: 700
+}
+
+/* ---------- FORMS ---------- */
+form.row {
+    display: grid;
+    gap: 12px
+}
+
+.input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #e6eef2;
+    background: white;
+    font-size: 14px
+}
+
+label {
+    font-weight: 700;
+    font-size: 13px;
+    color: #102a43
+}
+
+.btn {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 0;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+    cursor: pointer
+}
+
+    .btn.secondary {
+        background: #f3f4f6;
+        color: var(--accent);
+        border: 1px solid #e6eef2
+    }
+
+.actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 8px
+}
+
+.small {
+    font-size: 13px;
+    color: #64748b
+}
+
+/* ---------- FULLSCREEN ADMIN PANEL (only thing visible initially) ---------- */
+.full-overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(180deg,#ffffff,#fff6ea);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.admin-card {
+    width: 100%;
+    max-width: 720px;
+    background: var(--card-bg);
+    border-radius: 18px;
+    padding: 22px;
+    box-shadow: 0 30px 80px rgba(2,6,23,0.14);
+}
+
+    .admin-card h2 {
+        margin: 0 0 8px 0
+    }
+
+.hint {
+    color: #475569
+}
+
+/* ---------- OVERLAY PANELS ---------- */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(2,6,23,0.55), rgba(2,6,23,0.55));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 9999;
+}
+
+.panel {
+    max-width: 920px;
+    width: 100%;
+    background: white;
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 30px 80px rgba(2,6,23,0.45)
+}
+
+/* ---------- LOGIN (veterinaria) ---------- */
+.login-vet {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background: #fff;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.login-hero {
+    position: relative;
+    width: 100%;
+    height: 35vh;
+    background: linear-gradient(90deg, #ffc73a, #ff9f1c);
+    background-size: cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+    .login-hero .overlay {
+        z-index: 0;
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: url('https://e7.pngegg.com/pngimages/941/678/png-clipart-black-paw-wall-graphic-art-dog-paw-cat-pattern-dense-dog-paw-prints-texture-white-thumbnail.png') repeat;
+        opacity: 0.2;
+    }
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    z-index: 5;
+}
+
+    .hero-content .title {
+        font-size: 46px;
+        color: #fff;
+        font-weight: 900;
+        margin-bottom: 5px;
+    }
+
+    .hero-content .subtitle {
+        font-size: 18px;
+        color: #fffde8;
+    }
+
+.login-container {
+    margin-top: -80px;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.login-card {
+    background: #fff;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    text-align: center;
+    position: relative;
+    z-index: 5;
+}
+
+    .login-card h2 {
+        font-size: 26px;
+        font-weight: 800;
+        color: #14325c;
+    }
+
+    .login-card .text {
+        font-size: 15px;
+        color: #6b6b6b;
+        margin-bottom: 25px;
+    }
+
+.form-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+    .form-group label {
+        font-weight: 700;
+        color: #333;
+    }
+
+    .form-group input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid #e0e0e0;
+        font-size: 16px;
+        margin-top: 4px;
+        transition: 0.3s;
+    }
+
+        .form-group input:focus {
+            border-color: #ff9f1c;
+            outline: none;
+        }
+
+.btn-login {
+    width: 100%;
+    padding: 12px;
+    background: #ff9f1c;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 20px rgba(255,159,28,0.4);
+}
+
+    .btn-login:hover {
+        background: #e68614;
+    }
+
+.paw-decor {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    z-index: 0;
+    /*    background: url('https://www.pikpng.com/pngl/b/368-3681922_descripcin-general-de-privacidad-huellas-de-perro-marron.png') no-repeat center/contain;
+*/ opacity: 0.15;
+}
+
+.paw1 {
+    top: 15%;
+    left: 10%;
+    transform: rotate(-15deg);
+}
+
+.paw2 {
+    bottom: 10%;
+    right: 15%;
+    transform: rotate(20deg);
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1000px) {
+    .main-wrap {
+        flex-direction: column;
+        padding: 0 12px
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        top: auto;
+        display: flex;
+        flex-direction: row;
+        overflow: auto
+    }
+
+        .sidebar .menu-item {
+            flex: 1;
+            justify-content: center
+        }
+
+    .hero {
+        padding: 20px
+    }
+}
+/* ---------- REGISTRO ---------- */
+.register-container {
+    margin-top: -80px;
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.register-card {
+    background: #fff;
+    width: 100%;
+    max-width: 450px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+    position: relative;
+    z-index: 5;
+}
+
+    .register-card h2 {
+        font-size: 26px;
+        font-weight: 800;
+        color: #14325c;
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .register-card .text {
+        font-size: 15px;
+        color: #6b6b6b;
+        margin-bottom: 25px;
+        text-align: center;
+    }
+
+.register-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+    .register-group label {
+        font-weight: 700;
+        color: #333;
+        font-size: 14px;
+    }
+
+    .register-group input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 2px solid #e0e0e0;
+        font-size: 16px;
+        margin-top: 4px;
+        transition: 0.3s;
+    }
+
+        .register-group input:focus {
+            border-color: #ff9f1c;
+            outline: none;
+        }
+
+.btn-register {
+    width: 100%;
+    padding: 12px;
+    background: #ff9f1c;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 6px 20px rgba(255,159,28,0.4);
+}
+
+    .btn-register:hover {
+        background: #e68614;
+    }
+
+.register-card .login-link {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+    .register-card .login-link a {
+        color: var(--accent);
+        font-weight: bold;
+        text-decoration: none;
+    }
+
+        .register-card .login-link a:hover {
+            text-decoration: underline;
+        }
+/* ------------------ PALETA PRINCIPAL ------------------ */
+:root {
+    --primary: #f79e1b; /* Naranja */
+    --accent: #0d6b83; /* Turquesa */
+    --dark: #1a1a1a;
+    --light: #ffffff;
+    --muted: #f4f4f4;
+    --radius: 14px;
+    --shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+/* ------------------ RESET ------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    background: var(--muted);
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ------------------ CONTENEDOR GENERAL ------------------ */
+.dashboard-container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+}
+
+/* ------------------ SIDEBAR ------------------ */
+.sidebar {
+    width: 260px;
+    background: var(--light);
+    padding: 22px 18px; /* Más compacto y alineado */
+    border-right: 1px solid #e3e3e3;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    overflow-y: auto;
+}
+
+.sidebar-logo {
+    text-align: center;
+    padding: 12px 0 25px 0; /* Ajustado para mejor balance */
+}
+
+    .sidebar-logo h2 {
+        color: var(--accent);
+        font-weight: 700;
+    }
+
+.sidebar-menu {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px; /* Menos espacio → más compacto */
+}
+
+.sidebar-item {
+    text-decoration: none;
+    padding: 12px 16px;
+    display: block;
+    border-radius: var(--radius);
+    color: var(--dark);
+    font-weight: 500;
+    transition: .25s ease;
+}
+
+    .sidebar-item:hover {
+        background: rgba(13, 107, 131, 0.1);
+    }
+
+    .sidebar-item.active {
+        background: var(--accent);
+        color: white !important;
+    }
+
+    .sidebar-item.logout {
+        margin-top: 25px;
+        color: #c03636 !important;
+    }
+
+/* ------------------ CONTENIDO PRINCIPAL ------------------ */
+.main-content {
+    margin-left: 260px;
+    padding: 20px 30px;
+    width: calc(100% - 260px);
+    min-height: 100vh; /* <-- Nuevo: asegura altura completa */
+    display: flex;
+    flex-direction: column; /* <-- Para que el contenido fluya correctamente */
+    justify-content: flex-start;
+    padding-bottom: 40px;
+}
+
+
+/* ------------------ HEADER ------------------ */
+.main-header h1 {
+    font-size: 28px; /* Más compacto */
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.main-header p {
+    color: #555;
+    margin-top: 4px;
+}
+
+/* ------------------ TARJETAS ------------------ */
+.cards-grid {
+    margin-top: 15px; /* Antes 30px → reduce espacio vacío */
+    display: grid;
+    gap: 18px; /* Más compacto */
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+}
+
+.card {
+    background: var(--light);
+    padding: 22px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: 0.25s ease;
+}
+
+    .card:hover {
+        transform: translateY(-4px);
+    }
+
+    .card h3 {
+        font-size: 16px;
+        color: var(--accent);
+    }
+
+.card-number {
+    margin-top: 8px;
+    font-size: 34px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+/* ------------------ SECCIÓN DE TABLA ------------------ */
+.content-section {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    margin-top: 25px; /* Mucho menos espacio → dashboard más lleno */
+}
+
+    .content-section h2 {
+        font-size: 22px;
+        margin-bottom: 14px;
+        color: var(--accent);
+    }
+
+/* ------------------ TABLA ------------------ */
+.table {
+    width: 100%;
+    background: var(--light);
+    border-collapse: collapse;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+    .table thead {
+        background: var(--accent);
+        color: white;
+    }
+
+    .table th {
+        text-align: left;
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .table td {
+        padding: 12px;
+        border-bottom: 1px solid #e6e6e6;
+        font-size: 15px;
+    }
+
+    .table tr:hover td {
+        background: rgba(13, 107, 131, 0.05);
+    }
+
+/* ------------------ ESTADOS ------------------ */
+.status {
+    padding: 6px 12px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+    .status.success {
+        background: #d2f6d0;
+        color: #0a7c24;
+    }
+
+    .status.pending {
+        background: #ffefb3;
+        color: #8a6d00;
+    }
+
+    .status.cancelled {
+        background: #ffd0d0;
+        color: #9b1c1c;
+    }
+
+/* ------------------ RESPONSIVE ------------------ */
+@media (max-width: 900px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main-content {
+        margin-left: 210px;
+        width: calc(100% - 210px);
+    }
+}
+
+@media (max-width: 700px) {
+    .sidebar {
+        position: fixed;
+        width: 200px;
+        left: -220px;
+        transition: .3s ease;
+    }
+
+        .sidebar.open {
+            left: 0;
+        }
+
+    .main-content {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+
+@media (max-width: 500px) {
+    .cards-grid {
+        grid-template-columns: 1fr;
+        margin-bottom: 10px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+}
+
+ 
